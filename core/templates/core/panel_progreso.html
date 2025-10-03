@@ -1,0 +1,38 @@
+<!-- templates/core/panel_progreso.html -->
+{% extends 'base.html' %}
+
+{% block title %}Panel de Progreso{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-9 col-lg-8">
+    <h2 class="mb-4 text-center">Panel de Progreso</h2>
+
+    {% if progreso %}
+      <div class="row g-3">
+        {% for item in progreso %}
+          <div class="col-md-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">{{ item.modulo.nombre }}</h5>
+                <p class="card-text">{{ item.modulo.descripcion }}</p>
+                {% if item.completado %}
+                  <span class="badge bg-success">Completado</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">En curso</span>
+                {% endif %}
+                <!-- Aquí podrías agregar enlaces o botones para continuar -->
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center">No tienes módulos en progreso aún. Realiza un diagnóstico para empezar.</p>
+      <div class="text-center mt-3">
+        <a href="{% url 'diagnostico' %}" class="btn btn-primary">Ir a Diagnóstico</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

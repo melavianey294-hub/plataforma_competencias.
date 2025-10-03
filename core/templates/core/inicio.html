@@ -1,0 +1,24 @@
+<!-- templates/core/inicio.html -->
+{% extends 'base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-4">Bienvenido a la Plataforma de Competencias Digitales</h1>
+    {% if user.is_authenticated %}
+        <p class="lead">Hola, {{ user.username }} 👋</p>
+        <ul class="list-unstyled">
+            <li><a href="{% url 'diagnostico' %}" class="btn btn-primary mb-2">Realizar Diagnóstico</a></li>
+            <li><a href="{% url 'panel_progreso' %}" class="btn btn-success mb-2">Panel de Progreso</a></li>
+            <li><a href="{% url 'tutor' %}" class="btn btn-info mb-2">Tutor IA</a></li>
+            <li><a href="{% url 'generar_certificado' %}" class="btn btn-warning mb-2">Descargar Certificado</a></li>
+        </ul>
+        <a href="{% url 'logout' %}" class="btn btn-danger mt-3">Cerrar sesión</a>
+    {% else %}
+        <p class="lead">Por favor, inicia sesión o regístrate para comenzar.</p>
+        <a href="{% url 'login' %}" class="btn btn-primary me-2">Iniciar sesión</a>
+        <a href="{% url 'registro' %}" class="btn btn-secondary">Registrarse</a>
+    {% endif %}
+</div>
+{% endblock %}

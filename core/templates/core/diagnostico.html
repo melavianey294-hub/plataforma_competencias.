@@ -1,0 +1,31 @@
+<!-- templates/core/diagnostico.html -->
+{% extends 'base.html' %}
+
+{% block title %}Diagnóstico{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-7">
+    <h2 class="mb-4 text-center">Diagnóstico de Competencias Digitales</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for modulo in modulos %}
+        <div class="mb-4 border rounded p-3">
+          <h5>{{ modulo.nombre }}</h5>
+          <p>{{ modulo.descripcion }}</p>
+          <label class="form-label">¿Cómo calificarías tu habilidad en este módulo? (1 - Bajo, 5 - Alto)</label>
+          <select name="modulo_{{ modulo.id }}" class="form-select" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            {% for i in "12345" %}
+              <option value="{{ i }}">{{ i }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% empty %}
+        <p>No hay módulos disponibles para diagnóstico.</p>
+      {% endfor %}
+      <button type="submit" class="btn btn-success w-100">Enviar diagnóstico</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
